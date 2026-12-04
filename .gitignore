@@ -25,3 +25,9 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Secrets, dumps and archives
+*.sql
+*.zip
+cookies.txt
+error_log*
