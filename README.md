@@ -164,5 +164,5 @@ MIT (Laravel application skeleton). Application-specific licensing is up to the 
 ---
 
 <div align="center">
-Built by <a href="https://github.com/BreenAhmed">Breen</a> · <a href="https://www.brezzo.co">Brezzo</a>
+Built by <a href="https://github.com/BreenAhmed">Breen</a>
 </div>
