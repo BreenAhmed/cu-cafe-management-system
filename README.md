@@ -1,7 +1,27 @@
+<div align="center">
+
 # CU — Cafe Management System
+
+**Arabic-first (RTL) system for running a cafe or restaurant: POS, kitchen display, tables, inventory with recipes, accounting and reports.**
+
+![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.3+-777BB4?style=flat-square&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Alpine.js](https://img.shields.io/badge/Alpine.js-8BC0D0?style=flat-square&logo=alpinedotjs&logoColor=black)
+![Real-time](https://img.shields.io/badge/real--time-Reverb-555?style=flat-square)
+
+</div>
+
+---
+
+## Overview
+
 Arabic-first (RTL) web application for running a cafe or small restaurant: point of sale, kitchen display, table service, inventory, accounting, reports, and admin tools.
 Built with **Laravel 13**, **Blade**, **Vite**, **Alpine.js**, and **Tailwind CSS**. Role-based access uses [Spatie Laravel Permission](https://github.com/spatie/laravel-permission). Real-time kitchen and cashier updates use [Laravel Reverb](https://laravel.com/docs/reverb) with Laravel Echo.
+
 ## Features
+
 | Area | Capabilities |
 |------|----------------|
 | **POS (Cashier)** | Create orders, invoices (PDF), discounts, table linking |
@@ -14,7 +34,9 @@ Built with **Laravel 13**, **Blade**, **Vite**, **Alpine.js**, and **Tailwind CS
 | **Reports** | Sales, inventory consumption, profit; PDF export |
 | **Admin** | Users, roles and permissions, settings, database backup, activity audit log |
 After login, users are redirected by permission: dashboard, then POS, then kitchen, then the orders list.
+
 ## Tech stack
+
 - PHP 8.3+
 - Laravel 13.x
 - MySQL
@@ -22,13 +44,17 @@ After login, users are redirected by permission: dashboard, then POS, then kitch
 - PDF: `barryvdh/laravel-dompdf`
 - Audit: `spatie/laravel-activitylog`
 - Frontend: Vite, Cairo font, RTL layout
+
 ## Requirements
+
 - PHP 8.3+ with Laravel-required extensions
 - Composer
 - Node.js and npm (for frontend assets)
 - MySQL 8+ (or compatible)
 - Optional: Redis; Reverb or another WebSocket server for live kitchen updates
+
 ## Local setup
+
 1. Install PHP dependencies:
    ```bash
    composer install
@@ -65,7 +91,9 @@ After login, users are redirected by permission: dashboard, then POS, then kitch
    ```bash
    php artisan queue:work
    ```
+
 ## Default seeded users (development only)
+
 After `db:seed`, demo accounts use password **`password`**. Change these immediately in production.
 | Role | Email |
 |------|--------|
@@ -75,7 +103,9 @@ After `db:seed`, demo accounts use password **`password`**. Change these immedia
 | Accountant (محاسب) | `accountant@cu.local` |
 | Store (مسؤول المخزن) | `storage@cu.local` |
 Demo menu and inventory data is loaded by `DemoDataSeeder`.
+
 ## Roles and permissions
+
 Defined in `database/seeders/RolePermissionSeeder.php`:
 - **مدير** — all permissions
 - **كاشير** — POS, shifts, kitchen view and update
@@ -83,14 +113,18 @@ Defined in `database/seeders/RolePermissionSeeder.php`:
 - **محاسب** — dashboard, accounting, expenses, reports
 - **مسؤول المخزن** — inventory, suppliers, purchases, reports
 Permission slugs are English (e.g. `use pos`, `manage inventory`); labels in the UI are Arabic.
+
 ## Real-time (kitchen / cashier)
+
 Broadcast channels: `kitchen`, `cashier` (see `routes/channels.php`).
 1. Set `BROADCAST_CONNECTION=reverb` in `.env`.
 2. Configure `REVERB_*` and matching `VITE_REVERB_*` variables.
 3. Run `php artisan reverb:start`.
 4. Rebuild assets: `npm run build`.
 Client setup lives in `resources/js/echo.js`.
+
 ## Deployment
+
 This project can be deployed with the web root at `public_html` (`index.php` at the project root). Typical production steps:
 - `APP_ENV=production`, `APP_DEBUG=false`
 - `composer install --no-dev --optimize-autoloader`
@@ -101,7 +135,9 @@ This project can be deployed with the web root at `public_html` (`index.php` at 
 - Cron: `* * * * * php /path/to/artisan schedule:run`
 - Process supervisor for `queue:work` and Reverb if used
 **Never commit `.env` or expose secrets in the repository.**
+
 ## Testing
+
 ```bash
 composer test
 ```
@@ -109,7 +145,9 @@ Or:
 ```bash
 php artisan test
 ```
+
 ## Project structure
+
 ```
 app/                 Controllers, models, services
 database/migrations  Orders, recipes, stock, shifts, etc.
@@ -118,5 +156,13 @@ resources/views/     Blade UI (RTL)
 routes/web.php       Auth and permission-protected routes
 resources/js/        Echo / Reverb client
 ```
+
 ## License
+
 MIT (Laravel application skeleton). Application-specific licensing is up to the project owner.
+
+---
+
+<div align="center">
+Built by <a href="https://github.com/BreenAhmed">Breen</a> · <a href="https://www.brezzo.co">Brezzo</a>
+</div>
